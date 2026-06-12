@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Lumina design tokens — warm cream + amber identity.
+ * Raw brand values live as HSL triplets; semantic tokens (shadcn contract)
+ * are derived from them below. See src/lib/design-tokens.md.
+ */
+:root {
+  /* Background system — warm cream gradient */
+  --brand-bg: 39 40% 96%; /* soft cream */
+  --brand-bg-elevated: 39 35% 98%; /* lighter card surface */
+  --brand-card: 39 38% 94%; /* warmer card variant */
+
+  /* Primary — warm amber */
+  --brand-primary: 28 75% 52%; /* warm amber, slightly desaturated */
+  --brand-primary-soft: 28 60% 92%;
+
+  /* Ink — sophisticated near-black */
+  --brand-ink: 24 10% 13%; /* warmer than pure black */
+  --brand-ink-muted: 24 8% 38%;
+  --brand-ink-subtle: 24 6% 60%;
+
+  /* Accent — deep forest for secondary actions */
+  --brand-accent: 158 30% 25%;
+
+  /* Subject category colors (used in quests) */
+  --subject-math: 220 70% 55%; /* blue */
+  --subject-science: 158 50% 40%; /* green */
+  --subject-history: 28 70% 50%; /* amber */
+  --subject-language: 280 50% 50%; /* violet */
+  --subject-art: 340 60% 55%; /* rose */
+
+  /* Semantic tokens (shadcn contract), derived from brand values */
+  --radius: 1rem;
+  --background: hsl(var(--brand-bg));
+  --foreground: hsl(var(--brand-ink));
+  --card: hsl(var(--brand-bg-elevated));
+  --card-foreground: hsl(var(--brand-ink));
+  --popover: hsl(var(--brand-bg-elevated));
+  --popover-foreground: hsl(var(--brand-ink));
+  --primary: hsl(var(--brand-primary));
+  --primary-foreground: hsl(39 40% 98%);
+  --secondary: hsl(var(--brand-primary-soft));
+  --secondary-foreground: hsl(var(--brand-ink));
+  --muted: hsl(var(--brand-card));
+  --muted-foreground: hsl(var(--brand-ink-muted));
+  --accent: hsl(var(--brand-primary-soft));
+  --accent-foreground: hsl(var(--brand-ink));
+  --destructive: hsl(0 72% 45%);
+  --destructive-foreground: hsl(39 40% 98%);
+  --border: hsl(24 10% 13% / 0.08);
+  --input: hsl(24 10% 13% / 0.12);
+  --ring: hsl(var(--brand-primary));
+  --chart-1: hsl(var(--subject-math));
+  --chart-2: hsl(var(--subject-science));
+  --chart-3: hsl(var(--subject-history));
+  --chart-4: hsl(var(--subject-language));
+  --chart-5: hsl(var(--subject-art));
+  --sidebar: hsl(var(--brand-card));
+  --sidebar-foreground: hsl(var(--brand-ink));
+  --sidebar-primary: hsl(var(--brand-primary));
+  --sidebar-primary-foreground: hsl(39 40% 98%);
+  --sidebar-accent: hsl(var(--brand-primary-soft));
+  --sidebar-accent-foreground: hsl(var(--brand-ink));
+  --sidebar-border: hsl(24 10% 13% / 0.08);
+  --sidebar-ring: hsl(var(--brand-primary));
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-brand-ink: hsl(var(--brand-ink));
+  --color-brand-ink-muted: hsl(var(--brand-ink-muted));
+  --color-brand-ink-subtle: hsl(var(--brand-ink-subtle));
+  --color-brand-amber: hsl(var(--brand-primary));
+  --color-brand-amber-soft: hsl(var(--brand-primary-soft));
+  --color-brand-forest: hsl(var(--brand-accent));
+  --color-brand-cream: hsl(var(--brand-bg));
+  --color-subject-math: hsl(var(--subject-math));
+  --color-subject-science: hsl(var(--subject-science));
+  --color-subject-history: hsl(var(--subject-history));
+  --color-subject-language: hsl(var(--subject-language));
+  --color-subject-art: hsl(var(--subject-art));
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  /* Long-form manifesto column: drop cap on the first paragraph of a section */
+  .prose-dropcap > p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-size: 3.25em;
+    font-weight: 600;
+    float: left;
+    line-height: 0.85;
+    padding-right: 0.08em;
+    color: hsl(var(--brand-primary));
+  }
+}
